@@ -1,3 +1,4 @@
+<!-- HARNESBOARD:MANAGED:START -->
 # AGENTS.md — HarnesBoard Agentic Harness v2
 
 > Protokol perilaku wajib AI Agent (< 100 baris). Seluruh agen wajib mematuhi 4 Aturan Emas berikut.
@@ -19,10 +20,14 @@
 - `engineering-discipline` — TDD Red-Green-Refactor, TypeScript strict, & debugging sistematis.
 - `security-audit` — Validasi input Zod, PAT/Auth/RBAC, & sanitasi sebelum laporan dikirim.
 
-## 4. Perintah CLI Harness v2
+## 4. Bootstrap, Sinkronisasi & Perintah CLI
+Bootstrap atau upgrade harness lokal dapat dilakukan otomatis via Remote MCP tool `get_harness_bundle` (`mode: "init" | "upgrade"`) atau CLI:
 ```bash
 npx tsx harness/src/cli.ts init
 npx tsx harness/src/cli.ts sync --pull | --push | --ui
 npx tsx harness/src/cli.ts status
 npx tsx harness/src/cli.ts gate <cardId>
 ```
+<!-- HARNESBOARD:MANAGED:END -->
+
+<!-- Tambahkan aturan khusus proyek di bawah garis ini (tetap dipertahankan saat upgrade harness) -->

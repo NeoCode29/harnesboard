@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -15,6 +16,13 @@ export interface ContextManifest {
   boardId: string;
   syncedAt: string;
   versions: Record<string, number>;
+  harnessVersion?: string;
+  harnessFiles?: Record<string, string>;
+}
+
+export function sha256Hex(content: string): string {
+  const normalized = content.replace(/\r\n/g, "\n");
+  return crypto.createHash("sha256").update(normalized, "utf8").digest("hex");
 }
 
 export function isValidContextFileName(fileName: string): boolean {

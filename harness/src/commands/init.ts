@@ -1,10 +1,18 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { CONFIG_FILE, MANIFEST_FILE, saveConfig } from "../config.js";
+import {
+  CONFIG_FILE,
+  MANIFEST_FILE,
+  loadManifest,
+  saveConfig,
+  saveManifest,
+  sha256Hex,
+} from "../config.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const TEMPLATES_DIR = path.resolve(__dirname, "../../templates");
+const PACKAGE_JSON_PATH = path.resolve(__dirname, "../../package.json");
 
 const SKILL_SLUGS = [
   "kanban-workflow",
@@ -38,10 +46,12 @@ export function runInit(options: InitOptions): InitResult {
   const { cwd } = options;
   fs.mkdirSync(cwd, { recursive: true });
 
+  const boardId = options.boardId ?? "REPLACE_WITH_BOARD_ID";
+
   // 1. harnesboard.config.json
   const configPath = saveConfig(cwd, {
     baseUrl: options.baseUrl ?? "http://localhost:3000",
-    boardId: options.boardId ?? "REPLACE_WITH_BOARD_ID",
+    boardId,
     ...(options.pat ? { pat: options.pat } : {}),
   });
 
@@ -67,13 +77,21 @@ export function runInit(options: InitOptions): InitResult {
   const agentsPath = path.resolve(cwd, "AGENTS.md");
   fs.copyFileSync(agentsSrc, agentsPath);
 
+  const harnessFiles: Record<string, string> = {
+    "AGENTS.md": sha256Hex(fs.readFileSync(agentsPath, "utf-8")),
+  };
+
   // 4. Salin 4 Local AI Skills ke .agents/skills/
   const skillsInstalled: string[] = [];
   for (const slug of SKILL_SLUGS) {
     const srcSkill = path.resolve(TEMPLATES_DIR, "skills", slug, "SKILL.md");
     const dstDir = path.resolve(cwd, ".agents", "skills", slug);
+    const dstSkill = path.join(dstDir, "SKILL.md");
     fs.mkdirSync(dstDir, { recursive: true });
-    fs.copyFileSync(srcSkill, path.join(dstDir, "SKILL.md"));
+    fs.copyFileSync(srcSkill, dstSkill);
+    harnessFiles[`.agents/skills/${slug}/SKILL.md`] = sha256Hex(
+      fs.readFileSync(dstSkill, "utf-8")
+    );
     skillsInstalled.push(slug);
   }
 
@@ -82,6 +100,25 @@ export function runInit(options: InitOptions): InitResult {
   const uiDir = path.resolve(cwd, "docs", "ui");
   fs.mkdirSync(contextDir, { recursive: true });
   fs.mkdirSync(uiDir, { recursive: true });
+
+  // 6. Catat versi & hash harness ke .harnesboard-manifest.json
+  let harnessVersion = "2.0.0";
+  if (fs.existsSync(PACKAGE_JSON_PATH)) {
+    const pkg = JSON.parse(
+      fs.readFileSync(PACKAGE_JSON_PATH, "utf-8")
+    ) as { version?: string };
+    if (pkg.version) {
+      harnessVersion = pkg.version;
+    }
+  }
+  const existingManifest = loadManifest(cwd);
+  saveManifest(cwd, {
+    boardId,
+    syncedAt: new Date().toISOString(),
+    versions: existingManifest?.versions ?? {},
+    harnessVersion,
+    harnessFiles,
+  });
 
   return {
     configPath,

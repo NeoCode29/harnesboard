@@ -11,6 +11,7 @@ import {
   pullContextDoc,
   upsertContextDoc,
 } from "@/lib/services/context-hub";
+import { buildHarnessBootstrapPlan } from "@/lib/services/harness-bundle";
 import {
   addCardComment,
   createCard,
@@ -45,6 +46,7 @@ export const CORE_MCP_TOOL_NAMES = [
   "resolve_ui_pin",
   "submit_context_report",
   "add_card_comment",
+  "get_harness_bundle",
 ] as const;
 
 function jsonResult(data: unknown) {
@@ -406,6 +408,49 @@ export function registerCoreMcpTools(
           { logDeniedAsMcp: true }
         );
         return jsonResult({ comment });
+      } catch (err) {
+        return errorResult(err);
+      }
+    }
+  );
+
+  // 14. get_harness_bundle
+  server.tool(
+    "get_harness_bundle",
+    "Mengambil paket template Agentic Harness v2 (AGENTS.md + 4 Local AI Skills + manifest checksum SHA-256) untuk bootstrap awal (mode=init) maupun sinkronisasi/upgrade aman tanpa menimpa edit lokal (mode=upgrade).",
+    {
+      boardId: z.string().min(1).optional(),
+      mode: z.enum(["init", "upgrade"]).default("init"),
+      currentVersion: z.string().trim().max(40).optional(),
+      manifestHashes: z.record(z.string(), z.string()).optional(),
+      localHashes: z.record(z.string(), z.string()).optional(),
+      includeContextDocs: z.boolean().optional(),
+    },
+    async ({
+      boardId,
+      mode,
+      currentVersion,
+      manifestHashes,
+      localHashes,
+      includeContextDocs,
+    }) => {
+      try {
+        const plan = await buildHarnessBootstrapPlan(
+          actor,
+          {
+            boardId,
+            mode,
+            currentVersion,
+            manifestHashes,
+            localHashes,
+            includeContextDocs,
+          },
+          { logDeniedAsMcp: true }
+        );
+        if (boardId) {
+          await logMcpSuccess(actor, boardId, "get_harness_bundle");
+        }
+        return jsonResult(plan);
       } catch (err) {
         return errorResult(err);
       }

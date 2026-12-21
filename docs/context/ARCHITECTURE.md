@@ -1,7 +1,7 @@
 # Arsitektur Sistem — HarnesBoard v2 & Harness v2
 
 > **Status:** Draft v2 (Remote MCP)  
-> **Cakupan:** Web HarnesBoard v2 (+ Remote MCP Server 13 Core Tools), & Harness v2 Lokal (CLI + Behavior + Local AI Skills)
+> **Cakupan:** Web HarnesBoard v2 (+ Remote MCP Server 14 Core Tools), & Harness v2 Lokal (CLI + Behavior + Local AI Skills)
 
 ---
 
@@ -72,7 +72,7 @@ HarnesBoard v2 menggunakan arsitektur **3-Layer Decoupled** dengan prinsip **PAT
 
 ---
 
-## 4. Arsitektur Remote MCP Server v2 (`project/v2/web/src/app/api/mcp`) — 13 Core Tools
+## 4. Arsitektur Remote MCP Server v2 (`project/v2/web/src/app/api/mcp`) — 14 Core Tools
 
 Berjalan langsung di dalam **Web HarnesBoard** sebagai endpoint **Remote MCP (*Streamable HTTP*)** sehingga setiap developer cukup mendaftarkan URL `/api/mcp` dan *Bearer* PAT pada konfigurasi MCP Client di IDE tanpa perlu menginstal atau membangun *bundle* server MCP secara lokal.
 
@@ -82,6 +82,7 @@ Berjalan langsung di dalam **Web HarnesBoard** sebagai endpoint **Remote MCP (*S
 | **Living Context (3)** | `list_context_docs`, `pull_context_doc`, `push_context_doc` | Sinkronisasi konteks berversi & deteksi `OUTDATED`. |
 | **UI Studio (3)** | `list_ui_pages`, `push_ui_page`, `resolve_ui_pin` | Upload/sync `PAGE` & `TEMPLATE` HTML+CSS (*UI-First Preview*) dan tutup pin revisi setelah preview + kode diperbaiki. |
 | **Report & Comment (2)** | `submit_context_report`, `add_card_comment` | Kirim bukti implementasi (`rule`, `file`, `lines`) & komentar progres AI. |
+| **Harness Bootstrap & Upgrade (1)** | `get_harness_bundle` | Mengirim paket `AGENTS.md` + 4 Local AI Skills dari *single source of truth* (`npm run sync:bundle`) dengan pelacakan checksum SHA-256 & *managed-block* merge. |
 
 ---
 

@@ -62,6 +62,12 @@ export async function runSyncPull(
     boardId: cfg.boardId,
     syncedAt: new Date().toISOString(),
     versions,
+    ...(manifest?.harnessVersion
+      ? { harnessVersion: manifest.harnessVersion }
+      : {}),
+    ...(manifest?.harnessFiles
+      ? { harnessFiles: manifest.harnessFiles }
+      : {}),
   });
 
   return { pulled, outdated };
@@ -116,6 +122,12 @@ export async function runSyncPush(
     boardId: cfg.boardId,
     syncedAt: new Date().toISOString(),
     versions,
+    ...(manifest?.harnessVersion
+      ? { harnessVersion: manifest.harnessVersion }
+      : {}),
+    ...(manifest?.harnessFiles
+      ? { harnessFiles: manifest.harnessFiles }
+      : {}),
   });
 
   return { pushed };

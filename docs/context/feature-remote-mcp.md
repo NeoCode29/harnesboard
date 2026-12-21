@@ -8,14 +8,15 @@
 ## 1. Tujuan Fitur
 Menjalankan **Remote MCP Server** langsung di dalam aplikasi Web HarnesBoard v2 sehingga AI Agent di berbagai IDE (Cursor, Claude Code, Antigravity) dapat mengakses papan Kanban, Living Context, UI Studio, dan *Context Report* hanya dengan URL `/api/mcp` dan *Bearer* PAT — tanpa perlu menginstal server MCP lokal maupun mengekspos kredensial PostgreSQL.
 
-## 2. Teknologi & Daftar 13 Core Tools
+## 2. Teknologi & Daftar 14 Core Tools
 - **SDK & Validasi:** `@modelcontextprotocol/sdk` (*Streamable HTTP Transport*) + `zod`
 - **Service Bersama:** Memanggil modul bisnis di `web/src/lib/` (sama persis dengan REST API agar aturan *Review Gate* dan logging tidak terduplikasi).
-- **13 Core Tools:**
+- **14 Core Tools:**
   1. Kanban (5): `list_boards`, `get_board`, `get_card`, `create_card`, `move_card`
   2. Living Context (3): `list_context_docs`, `pull_context_doc`, `push_context_doc`
   3. UI Studio (3): `list_ui_pages`, `push_ui_page`, `resolve_ui_pin`
   4. Report & Comment (2): `submit_context_report`, `add_card_comment`
+  5. Harness Bootstrap & Upgrade (1): `get_harness_bundle` (`mode: "init" | "upgrade"`, checksum SHA-256 & *managed-block* merge agar tidak menimpa edit lokal)
 
 ## 3. Alur & Aturan Bisnis (Acceptance Criteria)
 1. **Autentikasi Wajib di Setiap Request:**
@@ -37,5 +38,6 @@ Menjalankan **Remote MCP Server** langsung di dalam aplikasi Web HarnesBoard v2 
 ## 5. Skenario Uji Wajib
 - [ ] Koneksi `/api/mcp` tanpa header / PAT salah → `401`.
 - [ ] PAT valid non-member memanggil `get_board` → `403` dan tercatat `MCP_CALL` / `DENIED`.
-- [ ] PAT valid member menjalankan 13 tool inti → `200` dan tercatat `MCP_CALL` / `SUCCESS`.
+- [ ] PAT valid member menjalankan 14 tool inti → `200` dan tercatat `MCP_CALL` / `SUCCESS`.
+- [ ] `get_harness_bundle` (`init` & `upgrade`) mendeteksi `UPDATE`, `MERGE_MANAGED_BLOCK`, `PRESERVE`, dan `CONFLICT` berbasis checksum SHA-256.
 - [ ] `move_card` ke `Done` via MCP → ditolak `422`.

@@ -57,9 +57,9 @@ HarnesBoard v2 menyelesaikan masalah ini melalui empat pilar terpadu:
      - **4 kategori log:** `MCP_CALL` (`SUCCESS` | `DENIED`), `CONTEXT_PULL` (`SUCCESS` | `OUTDATED`), `UI_PIN` (`OPEN` | `RESOLVED`), `CONTEXT_REPORT` (`CLAIMED` | `VERIFIED` | `REJECTED`).
 4. `/settings` — Manajemen *Personal Access Token* (PAT) untuk koneksi MCP & CLI Harness.
 
-### B. Remote MCP Server (13 Core Tools di Web HarnesBoard)
+### B. Remote MCP Server (14 Core Tools di Web HarnesBoard)
 - Berjalan langsung di dalam **Web HarnesBoard** melalui protokol **Remote MCP (*Streamable HTTP*)** pada endpoint `/api/mcp` (`@modelcontextprotocol/sdk`) menggunakan autentikasi *Bearer* PAT (*Zero Trust*, tanpa akses langsung ke `DATABASE_URL` dari laptop developer).
-- Menyediakan 13 *core tools* untuk: **Kanban** (`list_boards`, `get_board`, `get_card`, `create_card`, `move_card`), **Living Context** (`list_context_docs`, `pull_context_doc`, `push_context_doc`), **UI Studio** (`list_ui_pages`, `push_ui_page`, `resolve_ui_pin`), dan **Context Report & Comment** (`submit_context_report`, `add_card_comment`). Urusan inisialisasi & sinkronisasi file lokal ditangani oleh **CLI Harness** (`init`, `sync`, `status`, `gate`).
+- Menyediakan 14 *core tools* untuk: **Kanban** (`list_boards`, `get_board`, `get_card`, `create_card`, `move_card`), **Living Context** (`list_context_docs`, `pull_context_doc`, `push_context_doc`), **UI Studio** (`list_ui_pages`, `push_ui_page`, `resolve_ui_pin`), **Context Report & Comment** (`submit_context_report`, `add_card_comment`), serta **Harness Bootstrap & Upgrade** (`get_harness_bundle` dengan *checksum* SHA-256 & *managed-block* merge). Sinkronisasi file dan *pre-flight gate* lokal tetap dapat dijalankan via **CLI Harness** (`init`, `sync`, `status`, `gate`).
 
 ### C. Harness v2 (CLI + Behavior + Local AI Skills)
 - **CLI Harness:** Utilitas ringan lokal untuk `init`, `sync` (dua arah untuk `docs/context/` & `docs/ui/`), `status`, dan `gate <cardId>` (*pre-flight check* lokal).

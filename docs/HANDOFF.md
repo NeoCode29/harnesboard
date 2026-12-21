@@ -4,6 +4,12 @@
 > Format ini dijaga ramping dan terfokus pada status aktif tanpa file log yang menumpuk.
 
 ═══════════════════════════════════════════════════════════════════════════
+## 🏁 SESI: [2026-12-21 12:55] — Penambahan Tool MCP `get_harness_bundle` (Bootstrap & Checksum-Safe Upgrade)
+═══════════════════════════════════════════════════════════════════════════
+- **Operator / Agent:** Antigravity
+- **Ringkasan:** Menambahkan tool ke-14 pada Remote MCP (`/api/mcp`), `get_harness_bundle` (`mode: "init" | "upgrade"`), dengan generator single source of truth (`cd project/v2/harness && npm run sync:bundle` → `web/src/lib/mcp/harness-bundle.generated.ts`), marker `HARNESBOARD:MANAGED:START..END` di `AGENTS.md`, serta pelacakan `harnessVersion` & `harnessFiles` (SHA-256) di `.harnesboard-manifest.json` untuk deteksi `UPDATE`, `MERGE_MANAGED_BLOCK`, `PRESERVE`, dan `CONFLICT`.
+
+═══════════════════════════════════════════════════════════════════════════
 ## 🏁 SESI: [2026-12-21 12:20] — Production Readiness Fase 1–6 Selesai (Ready for Deploy)
 ═══════════════════════════════════════════════════════════════════════════
 - **Operator / Agent:** Antigravity

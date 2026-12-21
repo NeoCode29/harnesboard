@@ -42,6 +42,8 @@ describe("Agentic Harness v2 CLI (init, sync, status, gate)", () => {
 
     const agentsContent = fs.readFileSync(res.agentsPath, "utf-8");
     expect(agentsContent.split(/\r?\n/).length).toBeLessThan(100);
+    expect(agentsContent).toContain("<!-- HARNESBOARD:MANAGED:START -->");
+    expect(agentsContent).toContain("<!-- HARNESBOARD:MANAGED:END -->");
     expect(res.skillsInstalled).toEqual([
       "kanban-workflow",
       "ui-ux-designer",
@@ -58,6 +60,13 @@ describe("Agentic Harness v2 CLI (init, sync, status, gate)", () => {
     expect(fs.readFileSync(path.join(cwd, ".gitignore"), "utf-8")).toContain(
       "harnesboard.config.json"
     );
+
+    const manifest = loadManifest(cwd);
+    expect(manifest?.harnessVersion).toBeTruthy();
+    expect(Object.keys(manifest?.harnessFiles ?? {})).toHaveLength(5);
+    for (const hash of Object.values(manifest?.harnessFiles ?? {})) {
+      expect(hash).toMatch(/^[a-f0-9]{64}$/);
+    }
   });
 
   it("harness sync --push lalu --pull menjaga keselarasan konten & manifest version", async () => {
@@ -104,6 +113,8 @@ describe("Agentic Harness v2 CLI (init, sync, status, gate)", () => {
     const pushRes = await runSyncPush(cwd, mockFetch);
     expect(pushRes.pushed).toEqual([{ fileName: "PRD.md", version: 1 }]);
     expect(loadManifest(cwd)?.versions["PRD.md"]).toBe(1);
+    expect(loadManifest(cwd)?.harnessVersion).toBeTruthy();
+    expect(Object.keys(loadManifest(cwd)?.harnessFiles ?? {})).toHaveLength(5);
 
     // Simulasikan update di server menjadi v2 lalu tarik
     const existing = store.get("PRD.md")!;
@@ -112,6 +123,8 @@ describe("Agentic Harness v2 CLI (init, sync, status, gate)", () => {
     const pullRes = await runSyncPull(cwd, mockFetch);
     expect(pullRes.pulled).toEqual(["PRD.md"]);
     expect(loadManifest(cwd)?.versions["PRD.md"]).toBe(2);
+    expect(loadManifest(cwd)?.harnessVersion).toBeTruthy();
+    expect(Object.keys(loadManifest(cwd)?.harnessFiles ?? {})).toHaveLength(5);
     expect(
       fs.readFileSync(path.join(cwd, "docs", "context", "PRD.md"), "utf-8")
     ).toBe("# PRD v2");

@@ -14,7 +14,9 @@
     "harness": "tsx src/cli.ts",
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "sync:bundle": "tsx scripts/generate-web-bundle.ts",
+    "check:bundle": "tsx scripts/generate-web-bundle.ts --check"
   },
   "devDependencies": {
     "@types/node": "^22.14.1",
