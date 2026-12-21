@@ -1,0 +1,41 @@
+<!-- name: Palette & Monochrome Tokens -->
+<!-- category: Layout -->
+<!-- description: Palet warna monokrom (#09090B–#FFFFFF), hairline divider 1px (#E4E4E7), dan aksen oranye (#F97316) dari token-design.json v2.0 -->
+<!-- order: 1 -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palette &amp; Monochrome Tokens — HarnesBoard v2</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    .comp-wrap { padding: 32px; display: flex; flex-direction: column; gap: 24px; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 16px; border-bottom: 1px solid var(--hairline); }
+    .swatch-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+    .swatch { border: 1px solid var(--hairline); border-radius: var(--radius-md); overflow: hidden; background: var(--bg-canvas); }
+    .swatch-color { height: 56px; border-bottom: 1px solid var(--hairline); }
+    .swatch-meta { padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+    @media (max-width: 900px) { .swatch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <main class="container comp-wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">01 / Foundation</div>
+        <h2 class="h2">Palet Monokrom &amp; Aksen Oranye</h2>
+      </div>
+      <span class="mono muted">token-design.json v2.0</span>
+    </div>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-color" style="background:#09090B"></div><div class="swatch-meta"><strong>Ink Primary</strong><span class="mono muted">#09090B</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#52525B"></div><div class="swatch-meta"><strong>Ink Secondary</strong><span class="mono muted">#52525B</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#E4E4E7"></div><div class="swatch-meta"><strong>Hairline</strong><span class="mono muted">#E4E4E7</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#FAFAFA"></div><div class="swatch-meta"><strong>Surface</strong><span class="mono muted">#FAFAFA</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#F97316"></div><div class="swatch-meta"><strong>Accent Orange</strong><span class="mono muted">#F97316</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#FFF7ED"></div><div class="swatch-meta"><strong>Orange Soft</strong><span class="mono muted">#FFF7ED</span></div></div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "harnesboard-v2-workspace",
+  "version": "2.0.0",
+  "description": "Workspace HarnesBoard v2 (web + harness) terintegrasi NeoKanban Lean Agentic Harness",
+  "main": "scripts/kanban.ts",
+  "type": "module",
+  "scripts": {
+    "kanban": "npx tsx scripts/kanban.ts",
+    "kanban:ping": "npx tsx scripts/kanban.ts ping",
+    "kanban:check": "npx tsx scripts/kanban.ts context:check",
+    "kanban:push": "npx tsx scripts/kanban.ts context:push",
+    "kanban:ui-sync": "npx tsx scripts/kanban.ts ui:sync",
+    "test:harness": "npx tsx scripts/test-kanban.ts"
+  },
+  "keywords": [
+    "harnesboard",
+    "neokanban",
+    "agentic-harness",
+    "mcp",
+    "living-context"
+  ],
+  "author": "Kresna Yuda Permana",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.0"
+  }
+}

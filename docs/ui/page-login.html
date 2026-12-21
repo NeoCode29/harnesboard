@@ -1,0 +1,122 @@
+<!-- title: Login -->
+<!-- path: /login -->
+<!-- category: Auth -->
+<!-- description: Halaman autentikasi split grid berbasis email & password (JWT hb_session) -->
+<!-- order: 1 -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk — HarnesBoard v2</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    .auth-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+    .auth-aside {
+      background: var(--bg-surface);
+      border-right: 1px solid var(--hairline);
+      padding: 48px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .auth-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .pillar {
+      padding: 20px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+    }
+    .auth-main {
+      padding: 48px 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .auth-box {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    @media (max-width: 900px) {
+      .auth-shell { grid-template-columns: 1fr; }
+      .auth-aside { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-shell">
+    <aside class="auth-aside">
+      <div class="brand">
+        <span class="brand-mark">H</span>
+        <span>HarnesBoard <span class="muted">v2</span></span>
+      </div>
+
+      <div>
+        <div class="eyebrow" style="color:var(--accent); margin-bottom:12px;">Living Context · Agentic Harness</div>
+        <h1 class="h1" style="font-size:34px; max-width:460px;">Kolaborasi tim &amp; AI Agent tanpa <em>context drift</em>.</h1>
+        <p class="secondary" style="margin-top:16px; max-width:480px;">
+          Kendalikan konsistensi kode lewat Kanban Review Gate, Living Context berversi, UI Studio Sandbox, dan audit Trace Log otomatis.
+        </p>
+
+        <div class="auth-pillars">
+          <div class="pillar">
+            <div class="eyebrow">01 / Gate</div>
+            <div class="h3" style="margin-top:6px;">Review Gate Terverifikasi</div>
+            <p class="muted" style="margin:6px 0 0; font-size:12px;">Bukti file:line wajib sah sebelum kartu masuk Done.</p>
+          </div>
+          <div class="pillar">
+            <div class="eyebrow">02 / Preview</div>
+            <div class="h3" style="margin-top:6px;">UI-First Sandbox</div>
+            <p class="muted" style="margin:6px 0 0; font-size:12px;">Pin revisi visual langsung membuat kartu di To Do.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mono muted">Remote MCP · Streamable HTTP · PAT Zero Trust</div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-box">
+        <div>
+          <div class="eyebrow">Autentikasi</div>
+          <h2 class="h1" style="margin-top:8px;">Masuk ke Workspace</h2>
+          <p class="muted" style="margin:8px 0 0;">Gunakan akun tim Anda untuk mengakses board dan token MCP.</p>
+        </div>
+
+        <hr class="divider" style="margin:0" />
+
+        <form style="display:flex; flex-direction:column; gap:20px;">
+          <div class="field">
+            <label class="label" for="email">Email</label>
+            <input id="email" class="input" type="email" placeholder="nama@ikhlascipta.id" value="kresna@ikhlascipta.id" />
+          </div>
+          <div class="field">
+            <label class="label" for="password">Password</label>
+            <input id="password" class="input" type="password" value="••••••••••••" />
+          </div>
+          <button class="btn btn-accent" type="submit" style="height:42px;">
+            Masuk ke Dashboard
+          </button>
+        </form>
+
+        <div class="hairline-t" style="padding-top:20px; display:flex; justify-content:space-between; font-size:13px;">
+          <span class="muted">Belum punya akun?</span>
+          <a href="./page-register.html" style="font-weight:600; color:var(--ink-primary);">Daftar akun baru →</a>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

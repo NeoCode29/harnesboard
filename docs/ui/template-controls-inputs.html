@@ -1,0 +1,57 @@
+<!-- name: Buttons, Badges & Inputs -->
+<!-- category: Input -->
+<!-- description: Varian tombol (Primary Black, Accent Orange, Outline, Ghost), status badge Review Gate, dan form input teks/PAT monospace -->
+<!-- order: 2 -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buttons, Badges &amp; Inputs — HarnesBoard v2</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    .comp-wrap { padding: 32px; display: flex; flex-direction: column; gap: 24px; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 16px; border-bottom: 1px solid var(--hairline); }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  </style>
+</head>
+<body>
+  <main class="container comp-wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">02 / Controls</div>
+        <h2 class="h2">Tombol, Status Badge &amp; Input</h2>
+      </div>
+      <span class="muted">Breathing room 16px–24px</span>
+    </div>
+    <div class="grid-2">
+      <div class="card" style="display:flex; flex-direction:column; gap:24px;">
+        <div class="row">
+          <button class="btn btn-primary" type="button">Primary Black</button>
+          <button class="btn btn-accent" type="button">Accent Action</button>
+          <button class="btn btn-outline" type="button">Outline Hairline</button>
+          <button class="btn btn-ghost" type="button">Ghost</button>
+        </div>
+        <hr class="divider" style="margin:0" />
+        <div class="row">
+          <span class="badge badge-solid">VERIFIED</span>
+          <span class="badge"><span class="dot"></span>CLAIMED</span>
+          <span class="badge badge-accent"><span class="dot dot-accent"></span>REJECTED</span>
+          <span class="badge badge-accent"><span class="dot dot-accent"></span>2 OPEN PINS</span>
+          <span class="badge">v4 · CORE</span>
+        </div>
+      </div>
+      <div class="card" style="display:flex; flex-direction:column; gap:16px;">
+        <div class="field">
+          <label class="label">Judul Kartu / Pencarian</label>
+          <input class="input" type="text" value="Implementasi Review Gate pada /api/cards/[id]/move" readonly />
+        </div>
+        <div class="field">
+          <label class="label">Personal Access Token (Read-only)</label>
+          <input class="input mono" type="text" value="hb_pat_9f2a8c4e...d107" readonly />
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

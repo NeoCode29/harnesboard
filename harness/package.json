@@ -1,0 +1,25 @@
+{
+  "name": "harnesboard-harness-v2",
+  "version": "2.0.0",
+  "description": "Agentic Harness v2 Lokal untuk HarnesBoard v2 (CLI init/sync/status/gate + AGENTS.md + 4 Local AI Skills)",
+  "type": "module",
+  "bin": {
+    "harness": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "templates"
+  ],
+  "scripts": {
+    "harness": "tsx src/cli.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.1",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vitest": "^5.1.2"
+  }
+}

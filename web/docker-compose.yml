@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: harnesboard-v2-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: harnesboard
+      POSTGRES_PASSWORD: harnesboard_dev_password
+      POSTGRES_DB: harnesboard_v2
+    ports:
+      - "5433:5432"
+    volumes:
+      - harnesboard_v2_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U harnesboard -d harnesboard_v2"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  harnesboard_v2_pgdata:

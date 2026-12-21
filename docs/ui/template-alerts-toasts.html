@@ -1,0 +1,102 @@
+<!-- name: Alerts, Toasts & Action Menu -->
+<!-- category: Feedback -->
+<!-- description: Alert Review Gate (422), status Verified, floating toast notifications, card action dropdown, dan toggle controls -->
+<!-- order: 7 -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alerts, Toasts &amp; Action Menu — HarnesBoard v2</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    .comp-wrap { padding: 32px; display: flex; flex-direction: column; gap: 24px; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 16px; border-bottom: 1px solid var(--hairline); }
+  </style>
+</head>
+<body>
+  <main class="container comp-wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">07 / Alerts &amp; Notifications</div>
+        <h2 class="h2">Varian Alert (Info, Verified, Gate Blocked), Toast &amp; Menu</h2>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="alert">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <div>
+            <div class="h3">Info Sinkronisasi Konteks</div>
+            <p class="secondary" style="margin:4px 0 0; font-size:13px;">Seluruh 18 dokumen di <span class="mono">docs/context/</span> sudah sinkron dengan versi terbaru di server.</p>
+          </div>
+        </div>
+
+        <div class="alert alert-solid">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+          <div>
+            <div class="h3">Context Report VERIFIED (100%)</div>
+            <p style="margin:4px 0 0; font-size:13px; color:#d4d4d8;">Semua 4 poin bukti kode telah diverifikasi. Kartu HB-12 resmi dipindahkan ke Done.</p>
+          </div>
+        </div>
+
+        <div class="alert alert-accent">
+          <svg class="icon icon-accent" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          <div>
+            <div class="h3" style="color:var(--accent-ink);">422 REVIEW_GATE_BLOCKED</div>
+            <p style="margin:4px 0 0; font-size:13px;">Kartu tidak bisa masuk <strong>Review</strong> sebelum AI mengirim <span class="mono">submit_context_report</span>.</p>
+          </div>
+        </div>
+
+        <div class="alert alert-accent">
+          <svg class="icon icon-accent" viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+          <div>
+            <div class="h3" style="color:var(--accent-ink);">422 OPEN_UI_PINS_REMAINING</div>
+            <p style="margin:4px 0 0; font-size:13px;">Kartu ditahan sebelum <strong>Done</strong> karena masih ada 1 Pin Revisi UI Studio berstatus <span class="mono">OPEN</span>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div class="eyebrow">Floating Toast Notifications</div>
+        <div class="toast">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="dot dot-accent"></span>
+            <span style="font-size:13px;"><strong>Pin #1 dibuat</strong> — Kartu HB-17 otomatis ditambahkan ke <strong>To Do</strong>.</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" type="button">Lihat</button>
+        </div>
+        <div class="toast">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="dot"></span>
+            <span style="font-size:13px;"><strong>SECURITY.md disimpan</strong> — Versi naik otomatis menjadi <span class="mono">v4</span>.</span>
+          </div>
+          <span class="muted" style="font-size:12px;">✕</span>
+        </div>
+
+        <div class="grid-2" style="gap:16px; margin-top:8px;">
+          <div class="menu">
+            <div class="eyebrow" style="padding:6px 10px;">Card Actions</div>
+            <div class="menu-item"><span>Lihat Detail Kartu</span><span class="mono muted">↵</span></div>
+            <div class="menu-item"><span>Salin Card ID</span><span class="mono muted">⌘C</span></div>
+            <div class="menu-item"><span>Buka Pin UI Studio</span></div>
+            <div class="menu-sep"></div>
+            <div class="menu-item danger"><span>Hapus Kartu</span></div>
+          </div>
+
+          <div class="card" style="padding:18px; display:flex; flex-direction:column; gap:14px;">
+            <div class="eyebrow">Controls</div>
+            <label class="check-row"><span class="check-box checked">✓</span> Hanya pin OPEN</label>
+            <label class="check-row"><span class="check-box"></span> Filter AI Agent</label>
+            <div style="display:flex; align-items:center; justify-content:space-between; padding-top:8px; border-top:1px solid var(--hairline);">
+              <span style="font-size:13px;">Strict Review Gate</span>
+              <span class="switch on"><span class="switch-thumb"></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

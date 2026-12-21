@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+build
+coverage
+tests
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.git
+npm-debug.log*
+docker-compose.yml
+AGENTS.md

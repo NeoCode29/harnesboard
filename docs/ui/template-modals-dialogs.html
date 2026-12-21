@@ -1,0 +1,143 @@
+<!-- name: Modals & Dialogs (Board, Card, Members) -->
+<!-- category: Feedback -->
+<!-- description: 4 varian modal inti: Buat Board Baru, Buat Kartu Kanban, Kelola Anggota Board (RBAC), dan Konfirmasi Cabut PAT -->
+<!-- order: 6 -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modals &amp; Dialogs — HarnesBoard v2</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    .comp-wrap { padding: 32px; display: flex; flex-direction: column; gap: 24px; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 16px; border-bottom: 1px solid var(--hairline); }
+    .member-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--hairline); }
+    .member-row:last-child { border-bottom: 0; }
+  </style>
+</head>
+<body>
+  <main class="container comp-wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">06 / Modals &amp; Dialogs</div>
+        <h2 class="h2">Modal Create Board, Create Card, Members &amp; Konfirmasi</h2>
+      </div>
+      <span class="mono muted">1px hairline · breathing room 24px</span>
+    </div>
+
+    <div class="grid-2">
+      <!-- Modal 1: Create New Board -->
+      <div class="modal">
+        <div class="modal-head">
+          <h3 class="h3">Buat Board Baru</h3>
+          <span class="muted">✕</span>
+        </div>
+        <div class="modal-body">
+          <div class="field">
+            <label class="label">Nama Board</label>
+            <input class="input" type="text" value="Aplikasi Inventory Mitra" readonly />
+          </div>
+          <div class="field">
+            <label class="label">Deskripsi Singkat</label>
+            <textarea class="textarea" readonly>Kolaborasi tim 4 developer dengan Remote MCP dan Review Gate.</textarea>
+          </div>
+          <div class="alert" style="padding:12px 14px; font-size:12px;">
+            <div><strong>Inisialisasi Otomatis:</strong> 5 kolom tetap (<span class="mono">Backlog → Done</span>) dan <em>Living Context</em> kosong.</div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-outline btn-sm" type="button">Batal</button>
+          <button class="btn btn-accent btn-sm" type="button">Buat Board</button>
+        </div>
+      </div>
+
+      <!-- Modal 2: Create / Edit Card -->
+      <div class="modal">
+        <div class="modal-head">
+          <h3 class="h3">Buat Kartu Kanban</h3>
+          <span class="badge">TO DO</span>
+        </div>
+        <div class="modal-body">
+          <div class="field">
+            <label class="label">Judul Tugas</label>
+            <input class="input" type="text" value="Implementasi endpoint POST /api/cards/[id]/report" readonly />
+          </div>
+          <div class="grid-2" style="gap:12px;">
+            <div class="field">
+              <label class="label">Kolom Awal</label>
+              <select class="select"><option>To Do</option><option>Backlog</option></select>
+            </div>
+            <div class="field">
+              <label class="label">Prioritas</label>
+              <select class="select"><option>HIGH</option><option>URGENT</option><option>MEDIUM</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label">Tags (pisahkan koma)</label>
+            <input class="input mono" type="text" value="review-gate, api, security" readonly />
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-outline btn-sm" type="button">Batal</button>
+          <button class="btn btn-primary btn-sm" type="button">Simpan Kartu</button>
+        </div>
+      </div>
+
+      <!-- Modal 3: Manage Board Members -->
+      <div class="modal">
+        <div class="modal-head">
+          <h3 class="h3">Anggota Board (OWNER Only)</h3>
+          <span class="badge badge-solid">4 MEMBERS</span>
+        </div>
+        <div class="modal-body">
+          <div style="display:grid; grid-template-columns:1fr auto; gap:10px;">
+            <input class="input" type="email" value="dev2@ikhlascipta.id" readonly />
+            <button class="btn btn-primary btn-sm" type="button" style="height:40px;">Undang</button>
+          </div>
+          <div>
+            <div class="member-row">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span class="avatar">KY</span>
+                <div><div class="h3">Kresna Yuda</div><div class="muted" style="font-size:12px;">kresna@ikhlascipta.id</div></div>
+              </div>
+              <span class="badge badge-solid">OWNER</span>
+            </div>
+            <div class="member-row">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span class="avatar">AR</span>
+                <div><div class="h3">Andi Rahman</div><div class="muted" style="font-size:12px;">andi@ikhlascipta.id</div></div>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <span class="badge">COLLABORATOR</span>
+                <button class="btn btn-ghost btn-sm" type="button">Hapus</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal 4: Confirmation / Destructive Dialog -->
+      <div class="modal">
+        <div class="modal-head">
+          <h3 class="h3">Cabut Personal Access Token?</h3>
+          <span class="badge badge-accent">DESTRUCTIVE</span>
+        </div>
+        <div class="modal-body">
+          <p class="secondary" style="margin:0; font-size:13px;">
+            Token <span class="mono">hb_pat_9f2a...7d10</span> (<strong>Antigravity MCP</strong>) akan langsung tidak berlaku. Seluruh panggilan MCP dengan token ini akan ditolak (<span class="mono">401 Unauthorized</span>).
+          </p>
+          <div class="alert alert-accent" style="padding:12px 14px; font-size:12px;">
+            <svg class="icon icon-accent" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            <div>Tindakan ini tidak dapat dibatalkan. Anda perlu membuat PAT baru di <span class="mono">/settings</span>.</div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-outline btn-sm" type="button">Batal</button>
+          <button class="btn btn-accent btn-sm" type="button">Ya, Cabut Token</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

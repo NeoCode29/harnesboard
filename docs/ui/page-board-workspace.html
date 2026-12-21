@@ -1,0 +1,240 @@
+<!-- title: Workspace — Kanban & Review Gate -->
+<!-- path: /boards/[id] -->
+<!-- category: Workspace -->
+<!-- description: Tab 1 Workspace: 5 kolom Kanban tetap + drawer verifikasi checklist Context Report (Review Gate) -->
+<!-- order: 4 -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workspace Kanban &amp; Review Gate — HarnesBoard v2</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    .ws-shell { display: grid; grid-template-columns: 1fr 380px; min-height: calc(100vh - 114px); }
+    .board-area { padding: 24px 28px; overflow-x: auto; background: var(--bg-surface); }
+    .kanban-grid { display: grid; grid-template-columns: repeat(5, minmax(230px, 1fr)); gap: 16px; align-items: start; }
+    .col { display: flex; flex-direction: column; gap: 12px; }
+    .col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 4px;
+      border-bottom: 1px solid var(--hairline-strong);
+      margin-bottom: 4px;
+    }
+    .col-head.review-col { border-bottom: 2px solid var(--accent); }
+    .k-card {
+      background: var(--bg-canvas);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .k-card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .k-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--hairline); }
+    .review-drawer {
+      background: var(--bg-canvas);
+      border-left: 1px solid var(--hairline);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .claim-box {
+      padding: 14px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (max-width: 1180px) {
+      .ws-shell { grid-template-columns: 1fr; }
+      .review-drawer { border-left: 0; border-top: 1px solid var(--hairline); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="./page-dashboard.html">
+        <span class="brand-mark">H</span>
+        <span>HarnesBoard</span>
+      </a>
+      <span class="muted">/</span>
+      <strong>HarnesBoard v2 Core</strong>
+      <span class="badge badge-solid">OWNER</span>
+    </div>
+    <div class="topbar-right">
+      <a class="btn btn-ghost btn-sm" href="./page-settings.html">PAT Settings</a>
+      <button class="btn btn-outline btn-sm" type="button">Members (4)</button>
+      <button class="btn btn-accent btn-sm" type="button">+ New Card</button>
+      <span class="avatar">KY</span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <a class="tab active" href="./page-board-workspace.html">
+      <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="14" rx="1"/></svg>
+      Kanban <span class="tab-count">6</span>
+    </a>
+    <a class="tab" href="./page-living-context.html">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+      Living Context <span class="tab-count">18</span>
+    </a>
+    <a class="tab" href="./page-ui-studio.html">
+      <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+      UI Studio <span class="badge badge-accent">1 PIN</span>
+    </a>
+    <a class="tab" href="./page-trace-log.html">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+      Trace Log
+    </a>
+  </nav>
+
+  <div class="ws-shell">
+    <section class="board-area">
+      <div class="kanban-grid">
+        <!-- 1. Backlog -->
+        <div class="col">
+          <div class="col-head">
+            <span class="h3">Backlog</span>
+            <span class="mono muted">1</span>
+          </div>
+          <article class="k-card">
+            <span class="mono muted">HB-18 · LOW</span>
+            <div class="h3">Export CSV Trace Log untuk Lampiran TA</div>
+            <div class="k-foot"><span class="badge">NONE</span><span class="mono muted">rev: 0</span></div>
+          </article>
+        </div>
+
+        <!-- 2. To Do -->
+        <div class="col">
+          <div class="col-head">
+            <span class="h3">To Do</span>
+            <span class="mono muted">2</span>
+          </div>
+          <article class="k-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="mono muted">HB-17 · HIGH</span>
+              <span class="badge badge-accent">PIN #1</span>
+            </div>
+            <div class="h3">Perbaiki jarak hairline header di /settings</div>
+            <p class="muted" style="margin:0; font-size:12px;">Auto-created dari Pin Revisi UI Studio.</p>
+            <div class="k-foot"><span class="badge">ui-revision</span><span class="mono muted">OPEN</span></div>
+          </article>
+          <article class="k-card">
+            <span class="mono muted">HB-16 · MED</span>
+            <div class="h3">CLI harness sync --ui dua arah</div>
+            <div class="k-foot"><span class="badge">NONE</span><span class="mono muted">rev: 0</span></div>
+          </article>
+        </div>
+
+        <!-- 3. In Progress -->
+        <div class="col">
+          <div class="col-head">
+            <span class="h3">In Progress</span>
+            <span class="mono muted">1</span>
+          </div>
+          <article class="k-card">
+            <span class="mono muted">HB-15 · HIGH</span>
+            <div class="h3">Remote MCP /api/mcp — 13 Core Tools</div>
+            <p class="muted" style="margin:0; font-size:12px;">AI sedang menjalankan pre-flight gate.</p>
+            <div class="k-foot"><span class="badge">mcp</span><span class="mono muted">AI Active</span></div>
+          </article>
+        </div>
+
+        <!-- 4. Review -->
+        <div class="col">
+          <div class="col-head review-col">
+            <span class="h3">Review</span>
+            <span class="mono" style="color:var(--accent); font-weight:600;">1</span>
+          </div>
+          <article class="k-card selected">
+            <div style="display:flex; justify-content:space-between;">
+              <span class="mono muted">HB-14 · URGENT</span>
+              <span class="badge"><span class="dot dot-accent"></span>CLAIMED</span>
+            </div>
+            <div class="h3">Enforce PAT Zero Trust (401/403/200)</div>
+            <div class="k-foot">
+              <span class="mono muted">2/3 checked</span>
+              <span class="mono muted">rev: 0</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- 5. Done -->
+        <div class="col">
+          <div class="col-head">
+            <span class="h3">Done</span>
+            <span class="mono muted">1</span>
+          </div>
+          <article class="k-card" style="background:var(--bg-canvas); opacity:0.88;">
+            <span class="mono muted">HB-12 · HIGH</span>
+            <div class="h3">Prisma Schema 11 Model Inti &amp; Seed</div>
+            <div class="k-foot"><span class="badge badge-solid">VERIFIED</span><span class="mono muted">100%</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Review Gate Verification Drawer -->
+    <aside class="review-drawer">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="eyebrow" style="color:var(--accent);">Review Gate · HB-14</span>
+          <span class="badge"><span class="dot dot-accent"></span>CLAIMED</span>
+        </div>
+        <h2 class="h2" style="margin-top:8px;">Enforce PAT Zero Trust (401/403/200)</h2>
+        <p class="muted" style="margin:6px 0 0; font-size:12px;">Verifikasi bukti file:line sebelum kartu diizinkan masuk Done.</p>
+      </div>
+
+      <hr class="divider" style="margin:0" />
+
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="eyebrow">Checklist Bukti Konteks (3 Poin)</div>
+
+        <div class="claim-box">
+          <div class="h3">SECURITY.md #1 — Hash PAT SHA-256</div>
+          <div class="mono muted">web/src/lib/auth/pat.ts : 18–34</div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary btn-sm" type="button">Verified</button>
+            <button class="btn btn-outline btn-sm" type="button">Reject</button>
+          </div>
+        </div>
+
+        <div class="claim-box">
+          <div class="h3">SECURITY.md #3 — RBAC 403 Non-Member</div>
+          <div class="mono muted">web/src/lib/auth/rbac.ts : 41–58</div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary btn-sm" type="button">Verified</button>
+            <button class="btn btn-outline btn-sm" type="button">Reject</button>
+          </div>
+        </div>
+
+        <div class="claim-box" style="border-color:var(--accent-border); background:var(--accent-soft);">
+          <div class="h3">API.md #3 — Catat TraceLog DENIED</div>
+          <div class="mono muted">web/src/app/api/mcp/route.ts : 72–89</div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline btn-sm" type="button">Verified</button>
+            <button class="btn btn-accent btn-sm" type="button">Rejected</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label">Catatan Revisi untuk AI (Opsional)</label>
+        <input class="input" type="text" value="Pastikan status 403 mencatat actorName &amp; boardId di TraceLog." />
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:auto;">
+        <button class="btn btn-outline" type="button">Minta Revisi</button>
+        <button class="btn btn-primary" type="button">Approve → Done</button>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>

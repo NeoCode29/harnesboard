@@ -1,0 +1,411 @@
+<!-- name: Card Task Detail Dialog -->
+<!-- category: Feedback -->
+<!-- description: Dialog detail kartu Kanban lengkap (2 kolom): judul & deskripsi, checklist verifikasi Review Gate (VERIFIED/REJECTED), pin UI Studio terkait, thread komentar AI/Human, dan sidebar metadata kartu -->
+<!-- order: 9 -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Card Task Detail Dialog — HarnesBoard v2</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    .backdrop-preview {
+      min-height: 100vh;
+      background: var(--bg-surface);
+      padding: 36px 24px 64px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .task-dialog {
+      width: 100%;
+      max-width: 1060px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .dialog-top {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--bg-canvas);
+    }
+    .dialog-top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .dialog-grid {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+    }
+    .dialog-main {
+      padding: 28px 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .dialog-aside {
+      background: var(--bg-surface);
+      border-left: 1px solid var(--hairline);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .claim-card {
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .claim-card.rejected {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+    .claim-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .seg-toggle {
+      display: inline-flex;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg-canvas);
+      flex-shrink: 0;
+    }
+    .seg-btn {
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .seg-btn + .seg-btn {
+      border-left: 1px solid var(--hairline);
+    }
+    .seg-btn.active-verified {
+      background: var(--ink-primary);
+      color: #ffffff;
+    }
+    .seg-btn.active-rejected {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .pin-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+    }
+    .pin-dot-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .comment-box {
+      padding: 14px 16px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .comment-box.ai {
+      background: var(--bg-surface);
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .meta-row:last-child { border-bottom: 0; }
+    .dialog-foot {
+      padding: 14px 24px;
+      border-top: 1px solid var(--hairline);
+      background: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    @media (max-width: 860px) {
+      .dialog-grid { grid-template-columns: 1fr; }
+      .dialog-aside { border-left: 0; border-top: 1px solid var(--hairline); }
+    }
+  </style>
+</head>
+<body>
+  <div class="backdrop-preview">
+    <section class="task-dialog" aria-label="Detail Kartu Tugas HB-14">
+      <!-- Header -->
+      <header class="dialog-top">
+        <div class="dialog-top-left">
+          <span class="mono" style="font-weight:600;">HB-14</span>
+          <span class="muted">/</span>
+          <span class="badge">REVIEW</span>
+          <span class="badge badge-accent"><span class="dot dot-accent"></span>1 PIN OPEN</span>
+          <span class="mono muted">rev: 1</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="btn btn-outline btn-sm" type="button">Salin ID</button>
+          <button class="btn btn-ghost btn-sm" type="button" aria-label="Tutup dialog">✕</button>
+        </div>
+      </header>
+
+      <!-- Body 2-Column -->
+      <div class="dialog-grid">
+        <!-- Left Main Content -->
+        <div class="dialog-main">
+          <!-- 1. Title & Description -->
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <h1 class="h2" style="margin:0;">Enforce PAT Zero Trust (401 / 403 / 200) pada Remote MCP</h1>
+            <p class="secondary" style="margin:0; font-size:14px; line-height:1.6;">
+              Validasi Bearer Personal Access Token berbasis hash SHA-256 pada endpoint <span class="mono">/api/mcp</span>.
+              Tolak token tidak valid dengan <span class="mono">401 Unauthorized</span>, tolak non-anggota board dengan <span class="mono">403 Forbidden</span>,
+              serta catat seluruh pemanggilan ke <span class="mono">TraceLog</span> secara otomatis.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:4px;">
+              <span class="badge">security</span>
+              <span class="badge">mcp</span>
+              <span class="badge">review-gate</span>
+            </div>
+          </div>
+
+          <!-- 2. Linked UI Studio Pins -->
+          <div>
+            <div class="block-head">
+              <div class="eyebrow">Linked UI Studio Pins</div>
+              <span class="mono muted">1 OPEN · 0 RESOLVED</span>
+            </div>
+            <div class="pin-row">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span class="pin-dot-num">1</span>
+                <div>
+                  <div class="h3" style="font-size:13px;">Tampilkan badge status 403 DENIED pada tabel Trace Log</div>
+                  <div class="mono muted" style="font-size:12px;">/boards/[id]#trace-log · koordinat (74%, 42%)</div>
+                </div>
+              </div>
+              <button class="btn btn-outline btn-sm" type="button">Buka di UI Studio</button>
+            </div>
+          </div>
+
+          <!-- 3. Review Gate — Context Report Checklist -->
+          <div>
+            <div class="block-head">
+              <div>
+                <div class="eyebrow">Review Gate · Context Report (v2)</div>
+                <div class="muted" style="font-size:12px; margin-top:2px;">Verifikasi khusus Human Reviewer (Web Session)</div>
+              </div>
+              <span class="badge badge-accent">2 VERIFIED · 1 REJECTED</span>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <!-- Claim 1: VERIFIED -->
+              <div class="claim-card">
+                <div class="claim-top">
+                  <div>
+                    <div class="h3" style="font-size:13px;">SECURITY.md #1 — PAT disimpan sebagai hash SHA-256</div>
+                    <div class="mono muted" style="font-size:12px; margin-top:3px;">web/src/lib/auth/pat.ts : 18–34</div>
+                  </div>
+                  <div class="seg-toggle">
+                    <button class="seg-btn active-verified" type="button">VERIFIED</button>
+                    <button class="seg-btn" type="button">REJECTED</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Claim 2: VERIFIED -->
+              <div class="claim-card">
+                <div class="claim-top">
+                  <div>
+                    <div class="h3" style="font-size:13px;">SECURITY.md #2 — Matrix 401/403/200 di-guard sebelum eksekusi tool</div>
+                    <div class="mono muted" style="font-size:12px; margin-top:3px;">web/src/app/api/mcp/route.ts : 41–68</div>
+                  </div>
+                  <div class="seg-toggle">
+                    <button class="seg-btn active-verified" type="button">VERIFIED</button>
+                    <button class="seg-btn" type="button">REJECTED</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Claim 3: REJECTED with Note -->
+              <div class="claim-card rejected">
+                <div class="claim-top">
+                  <div>
+                    <div class="h3" style="font-size:13px;">API.md #3 — Catat TraceLog DENIED pada 403 beserta boardId</div>
+                    <div class="mono muted" style="font-size:12px; margin-top:3px;">web/src/app/api/mcp/route.ts : 72–89</div>
+                  </div>
+                  <div class="seg-toggle">
+                    <button class="seg-btn" type="button">VERIFIED</button>
+                    <button class="seg-btn active-rejected" type="button">REJECTED</button>
+                  </div>
+                </div>
+                <input
+                  class="input"
+                  type="text"
+                  value="Tambahkan field boardId &amp; toolName pada payload TraceLog saat status 403 DENIED."
+                  readonly
+                />
+              </div>
+            </div>
+
+            <div class="alert alert-accent" style="margin-top:12px; padding:12px 14px; font-size:12px;">
+              <svg class="icon icon-accent" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+              <div>
+                <strong>Review Gate Aktif:</strong> Kartu belum dapat dipindahkan ke <strong>Done</strong> karena masih ada <strong>1 klaim REJECTED</strong> dan <strong>1 Pin UI Studio OPEN</strong>.
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Discussion Thread (AI vs Human) -->
+          <div>
+            <div class="block-head">
+              <div class="eyebrow">Diskusi &amp; Progres (2)</div>
+              <span class="mono muted">AI + HUMAN</span>
+            </div>
+            <div class="comment-list">
+              <div class="comment-box ai">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="display:flex; align-items:center; gap:8px;"><span class="badge">AI</span> <strong>Antigravity</strong></span>
+                  <span class="mono muted" style="font-size:12px;">20:14 WIB</span>
+                </div>
+                <p class="secondary" style="margin:0; font-size:13px;">
+                  Pre-flight gate lulus (<span class="mono">typecheck</span> + 14 unit tests PAT 401/403/200). Context Report dikirim dengan 3 bukti <span class="mono">file:line</span>.
+                </p>
+              </div>
+              <div class="comment-box">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="display:flex; align-items:center; gap:8px;"><span class="badge badge-solid">HUMAN</span> <strong>Kresna Yuda</strong></span>
+                  <span class="mono muted" style="font-size:12px;">20:18 WIB</span>
+                </div>
+                <p class="secondary" style="margin:0; font-size:13px;">
+                  Poin #3 ditolak sementara: sertakan <span class="mono">boardId</span> di TraceLog DENIED dan selesaikan Pin #1 di halaman Trace Log.
+                </p>
+              </div>
+
+              <!-- Comment Composer -->
+              <div style="display:flex; flex-direction:column; gap:10px; margin-top:4px;">
+                <textarea class="textarea" placeholder="Tulis komentar perbaikan atau catatan review untuk AI Agent / anggota tim..." readonly></textarea>
+                <div style="display:flex; justify-content:flex-end;">
+                  <button class="btn btn-primary btn-sm" type="button">Kirim Komentar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Metadata Sidebar -->
+        <aside class="dialog-aside">
+          <div class="field">
+            <label class="label">Kolom Kanban</label>
+            <select class="select">
+              <option>Backlog</option>
+              <option>To Do</option>
+              <option>In Progress</option>
+              <option selected>Review</option>
+              <option>Done (Terkunci)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="label">Prioritas</label>
+            <select class="select">
+              <option>LOW</option>
+              <option>MEDIUM</option>
+              <option selected>HIGH</option>
+              <option>URGENT</option>
+            </select>
+          </div>
+
+          <div class="card" style="padding:14px 16px;">
+            <div class="eyebrow" style="margin-bottom:8px;">Ringkasan Gate</div>
+            <div class="meta-row">
+              <span class="muted">Report Status</span>
+              <span class="badge badge-accent">REJECTED</span>
+            </div>
+            <div class="meta-row">
+              <span class="muted">Adherence Score</span>
+              <span class="mono" style="font-weight:600;">66.7%</span>
+            </div>
+            <div class="meta-row">
+              <span class="muted">Jumlah Revisi</span>
+              <span class="mono">1x</span>
+            </div>
+            <div class="meta-row">
+              <span class="muted">UI Studio Pins</span>
+              <span class="mono" style="color:var(--accent-ink);">1 OPEN</span>
+            </div>
+          </div>
+
+          <div style="font-size:12px; display:flex; flex-direction:column; gap:6px;">
+            <div class="muted">Dibuat: <span class="mono">13 Des 2026, 18:40</span></div>
+            <div class="muted">Diperbarui: <span class="mono">13 Des 2026, 20:18</span></div>
+          </div>
+
+          <hr class="divider" style="margin:4px 0;" />
+
+          <button class="btn btn-outline btn-sm" type="button" style="width:100%; justify-content:center;">
+            Hapus Kartu
+          </button>
+        </aside>
+      </div>
+
+      <!-- Footer Actions -->
+      <footer class="dialog-foot">
+        <span class="muted" style="font-size:12px;">
+          Verifikasi dicatat otomatis ke <span class="mono">TraceLog</span> (<span class="mono">CONTEXT_REPORT</span>).
+        </span>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-outline btn-sm" type="button">Tutup</button>
+          <button class="btn btn-accent btn-sm" type="button">Simpan Verifikasi</button>
+          <button class="btn btn-primary btn-sm" type="button" disabled style="opacity:0.45; cursor:not-allowed;">
+            Pindah ke Done
+          </button>
+        </div>
+      </footer>
+    </section>
+  </div>
+</body>
+</html>

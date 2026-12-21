@@ -1,0 +1,122 @@
+<!-- title: Dashboard Boards -->
+<!-- path: / -->
+<!-- category: Dashboard -->
+<!-- description: Daftar board milik sendiri & kolaborasi serta tombol buat board baru -->
+<!-- order: 3 -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Board — HarnesBoard v2</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    .page-body { padding: 40px 0 72px; display: flex; flex-direction: column; gap: 32px; }
+    .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--hairline); }
+    .board-card {
+      background: var(--bg-canvas);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: border-color 120ms ease;
+    }
+    .board-card:hover { border-color: var(--ink-primary); }
+    .board-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+    }
+    .stat-num { font-size: 16px; font-weight: 600; line-height: 1.2; }
+    .stat-label { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="./page-dashboard.html">
+        <span class="brand-mark">H</span>
+        <span>HarnesBoard</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-link active" href="./page-dashboard.html">Boards</a>
+        <a class="nav-link" href="./page-settings.html">PAT &amp; Settings</a>
+        <a class="nav-link" href="./template-components.html">UI Kit</a>
+        <a class="nav-link" href="./template-modals-states.html">Modals &amp; Alerts</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <span class="mono muted">PT Ikhlas Cipta Teknologi</span>
+      <span class="avatar">KY</span>
+    </div>
+  </header>
+
+  <main class="container page-body">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Workspace Overview</div>
+        <h1 class="h1" style="margin-top:8px;">Daftar Board Proyek</h1>
+        <p class="muted" style="margin:8px 0 0;">Board baru dimulai dengan 5 kolom Kanban tetap dan Living Context kosong.</p>
+      </div>
+      <div style="display:flex; gap:12px;">
+        <input class="input" type="search" placeholder="Cari board..." style="width:240px; height:38px;" />
+        <button class="btn btn-accent" type="button">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          New Board
+        </button>
+      </div>
+    </div>
+
+    <section class="grid-3">
+      <a class="board-card" href="./page-board-workspace.html">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+          <div>
+            <span class="badge badge-solid">OWNER</span>
+            <h2 class="h2" style="margin-top:12px;">HarnesBoard v2 Core</h2>
+            <p class="secondary" style="margin:6px 0 0; font-size:13px;">Pengembangan Web Next.js 16, Remote MCP 13 Tools, dan Harness CLI.</p>
+          </div>
+          <svg class="icon icon-accent" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="board-meta">
+          <div><div class="stat-num">14</div><div class="stat-label">Active Cards</div></div>
+          <div><div class="stat-num">18</div><div class="stat-label">Context Docs</div></div>
+          <div><div class="stat-num" style="color:var(--accent)">94%</div><div class="stat-label">Adherence</div></div>
+        </div>
+      </a>
+
+      <a class="board-card" href="./page-board-workspace.html">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+          <div>
+            <span class="badge">COLLABORATOR</span>
+            <h2 class="h2" style="margin-top:12px;">Portal Layanan Klien</h2>
+            <p class="secondary" style="margin:6px 0 0; font-size:13px;">Studi kasus A/B Testing tim 4 developer untuk fitur autentikasi &amp; UI.</p>
+          </div>
+          <svg class="icon muted" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="board-meta">
+          <div><div class="stat-num">8</div><div class="stat-label">Active Cards</div></div>
+          <div><div class="stat-num">9</div><div class="stat-label">Context Docs</div></div>
+          <div><div class="stat-num">89%</div><div class="stat-label">Adherence</div></div>
+        </div>
+      </a>
+
+      <div class="board-card" style="background:var(--bg-surface); border-style:dashed;">
+        <div>
+          <span class="badge">EMPTY CONTEXT</span>
+          <h2 class="h2" style="margin-top:12px;">Eksperimen Skenario B</h2>
+          <p class="secondary" style="margin:6px 0 0; font-size:13px;">Board baru siap diisi via Living Context editor atau <span class="mono">harness sync --push</span>.</p>
+        </div>
+        <div class="board-meta">
+          <div><div class="stat-num">0</div><div class="stat-label">Active Cards</div></div>
+          <div><div class="stat-num">0</div><div class="stat-label">Context Docs</div></div>
+          <div><div class="stat-num muted">—</div><div class="stat-label">Adherence</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

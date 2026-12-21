@@ -1,0 +1,73 @@
+<!-- name: Kanban Card & Review Gate Checklist -->
+<!-- category: Card -->
+<!-- description: Kartu tugas Kanban dengan badge Pin Revisi + status Context Report dan item checklist verifikasi reviewer (VERIFIED / REJECTED) -->
+<!-- order: 3 -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanban Card &amp; Review Gate Checklist — HarnesBoard v2</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    .comp-wrap { padding: 32px; display: flex; flex-direction: column; gap: 24px; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 16px; border-bottom: 1px solid var(--hairline); }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .kanban-card { background: var(--bg-canvas); border: 1px solid var(--hairline); border-radius: var(--radius-lg); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .kanban-card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--hairline); }
+    .check-item { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 16px 20px; border: 1px solid var(--hairline); border-radius: var(--radius-md); background: var(--bg-canvas); }
+  </style>
+</head>
+<body>
+  <main class="container comp-wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">03 / Domain Components</div>
+        <h2 class="h2">Kartu Kanban &amp; Review Gate Checklist</h2>
+      </div>
+      <span class="muted">1px hairline divider</span>
+    </div>
+    <div class="grid-2">
+      <article class="kanban-card">
+        <div class="row" style="justify-content:space-between;">
+          <span class="mono muted">HB-14 · HIGH</span>
+          <span class="badge badge-accent"><span class="dot dot-accent"></span>1 PIN OPEN</span>
+        </div>
+        <div>
+          <h3 class="h3">Enforce PAT Zero Trust (401/403/200)</h3>
+          <p class="secondary" style="margin:6px 0 0; font-size:13px;">Validasi SHA-256 pada /api/mcp dan pencatatan otomatis TraceLog DENIED untuk non-anggota.</p>
+        </div>
+        <div class="row" style="gap:8px;">
+          <span class="badge">security</span>
+          <span class="badge">mcp</span>
+        </div>
+        <div class="kanban-card-footer">
+          <span class="badge"><span class="dot"></span>CLAIMED (3/3)</span>
+          <span class="mono muted">rev: 1</span>
+        </div>
+      </article>
+
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="check-item">
+          <div>
+            <div class="h3">SECURITY.md #1 — PAT disimpan sebagai SHA-256</div>
+            <div class="mono muted" style="margin-top:4px;">web/src/lib/auth/pat.ts : 18–34</div>
+          </div>
+          <div class="row" style="gap:8px;">
+            <span class="badge badge-solid">VERIFIED</span>
+          </div>
+        </div>
+        <div class="check-item" style="border-color:var(--accent-border); background:var(--accent-soft);">
+          <div>
+            <div class="h3">API.md #3 — Catat TraceLog DENIED pada 403</div>
+            <div class="mono muted" style="margin-top:4px;">web/src/app/api/mcp/route.ts : 72–89</div>
+          </div>
+          <div class="row" style="gap:8px;">
+            <span class="badge badge-accent">REJECTED</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

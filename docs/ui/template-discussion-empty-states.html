@@ -1,0 +1,54 @@
+<!-- name: AI/Human Comments & Empty States -->
+<!-- category: Data Display -->
+<!-- description: Thread komentar diskusi AI Agent vs Human Reviewer serta komponen Empty State untuk Living Context kosong -->
+<!-- order: 8 -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI/Human Comments &amp; Empty States — HarnesBoard v2</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    .comp-wrap { padding: 32px; display: flex; flex-direction: column; gap: 24px; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 16px; border-bottom: 1px solid var(--hairline); }
+    .comment-item { padding: 14px 16px; border: 1px solid var(--hairline); border-radius: var(--radius-md); display: flex; flex-direction: column; gap: 6px; }
+  </style>
+</head>
+<body>
+  <main class="container comp-wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">08 / Discussion &amp; Empty States</div>
+        <h2 class="h2">Komentar AI vs Human &amp; Keadaan Kosong</h2>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="eyebrow">Diskusi Kartu HB-14</div>
+        <div class="comment-item" style="background:var(--bg-surface);">
+          <div style="display:flex; justify-content:space-between;">
+            <span><span class="badge">AI</span> <strong>Antigravity</strong></span>
+            <span class="mono muted">20:14</span>
+          </div>
+          <p class="secondary" style="margin:0; font-size:13px;">Pre-flight gate lulus (typecheck + 12 tests). Context Report dikirim dengan 3 bukti file:line.</p>
+        </div>
+        <div class="comment-item">
+          <div style="display:flex; justify-content:space-between;">
+            <span><span class="badge badge-solid">HUMAN</span> <strong>Kresna</strong></span>
+            <span class="mono muted">20:18</span>
+          </div>
+          <p class="secondary" style="margin:0; font-size:13px;">Poin #3 ditolak sementara: tambahkan pencatatan <span class="mono">boardId</span> pada log 403 DENIED.</p>
+        </div>
+      </div>
+
+      <div class="empty-state">
+        <svg class="icon icon-lg muted" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        <div class="h3">Living Context Masih Kosong</div>
+        <p class="muted" style="margin:0; max-width:340px; font-size:13px;">Buat dokumen pertama langsung di Web atau dorong dari repositori lokal dengan <span class="mono">harness sync --push</span>.</p>
+        <button class="btn btn-accent btn-sm" type="button" style="margin-top:4px;">+ Buat Dokumen Pertama</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

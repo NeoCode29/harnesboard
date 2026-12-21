@@ -1,0 +1,159 @@
+<!-- title: Workspace — Trace Log & Metrics -->
+<!-- path: /boards/[id]#trace-log -->
+<!-- category: Workspace -->
+<!-- description: Tab 4 Workspace: 4 kartu KPI A/B Testing + tabel log kronologis append-only (MCP, Context, Pin, Report) -->
+<!-- order: 7 -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trace Log &amp; Metrik — HarnesBoard v2</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    .trace-body { padding: 32px 0 72px; display: flex; flex-direction: column; gap: 28px; }
+    .kpi-value { font-size: 32px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; margin: 10px 0 6px; }
+    .filter-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="./page-dashboard.html">
+        <span class="brand-mark">H</span>
+        <span>HarnesBoard</span>
+      </a>
+      <span class="muted">/</span>
+      <strong>HarnesBoard v2 Core</strong>
+      <span class="badge badge-solid">OWNER</span>
+    </div>
+    <div class="topbar-right">
+      <a class="btn btn-ghost btn-sm" href="./page-settings.html">PAT Settings</a>
+      <button class="btn btn-outline btn-sm" type="button">Members (4)</button>
+      <button class="btn btn-primary btn-sm" type="button">Refresh Log</button>
+      <span class="avatar">KY</span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <a class="tab" href="./page-board-workspace.html">
+      <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="14" rx="1"/></svg>
+      Kanban <span class="tab-count">6</span>
+    </a>
+    <a class="tab" href="./page-living-context.html">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+      Living Context <span class="tab-count">18</span>
+    </a>
+    <a class="tab" href="./page-ui-studio.html">
+      <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+      UI Studio <span class="badge badge-accent">1 PIN</span>
+    </a>
+    <a class="tab active" href="./page-trace-log.html">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+      Trace Log
+    </a>
+  </nav>
+
+  <main class="container trace-body">
+    <!-- 4 KPI Cards -->
+    <section class="grid-4">
+      <div class="card">
+        <div class="eyebrow">Context Adherence Score</div>
+        <div class="kpi-value">94.2<span style="color:var(--accent)">%</span></div>
+        <div class="muted" style="font-size:12px;">33 VERIFIED / 35 aturan wajib</div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Total Revisi</div>
+        <div class="kpi-value">4</div>
+        <div class="muted" style="font-size:12px;">2 review reject · 2 pin revisi UI</div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">MCP Call (Success / Denied)</div>
+        <div class="kpi-value">128 <span class="muted" style="font-size:18px">/ 3</span></div>
+        <div class="muted" style="font-size:12px;">Zero Trust PAT verification</div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">UI Pins (Open / Resolved)</div>
+        <div class="kpi-value"><span style="color:var(--accent)">1</span> <span class="muted" style="font-size:18px">/ 9</span></div>
+        <div class="muted" style="font-size:12px;">Terhubung langsung ke To Do</div>
+      </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <section class="filter-bar">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" type="button">Semua (4)</button>
+        <button class="btn btn-outline btn-sm" type="button">MCP_CALL</button>
+        <button class="btn btn-outline btn-sm" type="button">CONTEXT_PULL</button>
+        <button class="btn btn-outline btn-sm" type="button">UI_PIN</button>
+        <button class="btn btn-outline btn-sm" type="button">CONTEXT_REPORT</button>
+      </div>
+      <span class="mono muted">Menampilkan 5 aktivitas terbaru</span>
+    </section>
+
+    <!-- Chronological Trace Table -->
+    <section class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Waktu</th>
+            <th>Kategori</th>
+            <th>Pelaku</th>
+            <th>Kartu</th>
+            <th>Status</th>
+            <th>Skor / Revisi</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono muted">20:14:09</td>
+            <td class="mono">CONTEXT_REPORT</td>
+            <td><span class="badge">AI</span> Antigravity</td>
+            <td class="mono">HB-14</td>
+            <td><span class="badge"><span class="dot dot-accent"></span>CLAIMED</span></td>
+            <td class="mono muted">3 klaim</td>
+            <td>Mengirim bukti implementasi PAT SHA-256 &amp; RBAC 403.</td>
+          </tr>
+          <tr>
+            <td class="mono muted">20:10:42</td>
+            <td class="mono">UI_PIN</td>
+            <td><span class="badge badge-solid">HUMAN</span> Kresna</td>
+            <td class="mono">HB-17</td>
+            <td><span class="badge badge-accent">OPEN</span></td>
+            <td class="mono muted">pin #1</td>
+            <td>Pin revisi di /settings otomatis membuat kartu di kolom To Do.</td>
+          </tr>
+          <tr>
+            <td class="mono muted">20:06:18</td>
+            <td class="mono">CONTEXT_PULL</td>
+            <td><span class="badge">AI</span> Antigravity</td>
+            <td class="mono">HB-14</td>
+            <td><span class="badge badge-accent">OUTDATED</span></td>
+            <td class="mono muted">v1 → v2</td>
+            <td>Menarik versi terbaru SECURITY.md sebelum coding.</td>
+          </tr>
+          <tr>
+            <td class="mono muted">19:58:03</td>
+            <td class="mono">MCP_CALL</td>
+            <td><span class="badge">AI</span> Unknown PAT</td>
+            <td class="mono muted">—</td>
+            <td><span class="badge badge-accent">DENIED</span></td>
+            <td class="mono muted">HTTP 403</td>
+            <td>get_board ditolak — pemilik PAT bukan anggota board.</td>
+          </tr>
+          <tr>
+            <td class="mono muted">19:42:55</td>
+            <td class="mono">CONTEXT_REPORT</td>
+            <td><span class="badge badge-solid">HUMAN</span> Kresna</td>
+            <td class="mono">HB-12</td>
+            <td><span class="badge badge-solid">VERIFIED</span></td>
+            <td class="mono">100% · rev 0</td>
+            <td>Seluruh 4/4 poin skema 11 model inti diverifikasi sah.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

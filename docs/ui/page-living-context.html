@@ -1,0 +1,222 @@
+<!-- title: Workspace — Living Context Hub -->
+<!-- path: /boards/[id]#context -->
+<!-- category: Workspace -->
+<!-- description: Tab 2 Workspace: Sidebar 1 folder datar docs/context/, editor Markdown + preview, auto-versioning -->
+<!-- order: 5 -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Living Context Hub — HarnesBoard v2</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    .ctx-shell { display: grid; grid-template-columns: 280px 1fr; min-height: calc(100vh - 114px); }
+    .ctx-sidebar {
+      border-right: 1px solid var(--hairline);
+      background: var(--bg-surface);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .doc-group { display: flex; flex-direction: column; gap: 6px; }
+    .doc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+    .doc-item.active {
+      background: var(--bg-canvas);
+      border-color: var(--ink-primary);
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+    .ctx-main { display: flex; flex-direction: column; background: var(--bg-canvas); }
+    .ctx-toolbar {
+      padding: 18px 28px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .ctx-editor-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      flex: 1;
+    }
+    .editor-pane {
+      padding: 28px;
+      border-right: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .editor-area {
+      width: 100%;
+      min-height: 440px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: var(--ink-primary);
+      background: var(--bg-surface);
+      resize: vertical;
+      outline: none;
+    }
+    .preview-pane {
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .md-rule {
+      padding: 14px 16px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      font-size: 13px;
+    }
+    @media (max-width: 1080px) {
+      .ctx-shell, .ctx-editor-grid { grid-template-columns: 1fr; }
+      .ctx-sidebar, .editor-pane { border-right: 0; border-bottom: 1px solid var(--hairline); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="./page-dashboard.html">
+        <span class="brand-mark">H</span>
+        <span>HarnesBoard</span>
+      </a>
+      <span class="muted">/</span>
+      <strong>HarnesBoard v2 Core</strong>
+      <span class="badge badge-solid">OWNER</span>
+    </div>
+    <div class="topbar-right">
+      <a class="btn btn-ghost btn-sm" href="./page-settings.html">PAT Settings</a>
+      <button class="btn btn-outline btn-sm" type="button">Members (4)</button>
+      <button class="btn btn-accent btn-sm" type="button">+ New Context Doc</button>
+      <span class="avatar">KY</span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <a class="tab" href="./page-board-workspace.html">
+      <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="14" rx="1"/></svg>
+      Kanban <span class="tab-count">6</span>
+    </a>
+    <a class="tab active" href="./page-living-context.html">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+      Living Context <span class="tab-count">18</span>
+    </a>
+    <a class="tab" href="./page-ui-studio.html">
+      <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+      UI Studio <span class="badge badge-accent">1 PIN</span>
+    </a>
+    <a class="tab" href="./page-trace-log.html">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+      Trace Log
+    </a>
+  </nav>
+
+  <div class="ctx-shell">
+    <!-- Left Sidebar: 1 Flat Folder (CORE + FEATURE) -->
+    <aside class="ctx-sidebar">
+      <div class="doc-group">
+        <div class="eyebrow" style="padding:0 4px 6px;">Core Docs (10)</div>
+        <div class="doc-item"><span class="mono">INDEX.md</span><span class="mono muted">v2</span></div>
+        <div class="doc-item"><span class="mono">PRD.md</span><span class="mono muted">v3</span></div>
+        <div class="doc-item"><span class="mono">ARCHITECTURE.md</span><span class="mono muted">v2</span></div>
+        <div class="doc-item"><span class="mono">DATABASE.md</span><span class="mono muted">v2</span></div>
+        <div class="doc-item"><span class="mono">API.md</span><span class="mono muted">v2</span></div>
+        <div class="doc-item active">
+          <span class="mono">SECURITY.md</span>
+          <span class="badge badge-accent">v3</span>
+        </div>
+        <div class="doc-item"><span class="mono">BEHAVIOR.md</span><span class="mono muted">v1</span></div>
+        <div class="doc-item"><span class="mono">DESIGN_SYSTEM.md</span><span class="mono muted">v2</span></div>
+        <div class="doc-item"><span class="mono">token-design.json</span><span class="mono muted">v2</span></div>
+        <div class="doc-item"><span class="mono">CONVENTIONS.md</span><span class="mono muted">v1</span></div>
+      </div>
+
+      <hr class="divider" style="margin:0" />
+
+      <div class="doc-group">
+        <div class="eyebrow" style="padding:0 4px 6px;">Feature Docs (8)</div>
+        <div class="doc-item"><span class="mono">feature-auth-pat.md</span><span class="mono muted">v1</span></div>
+        <div class="doc-item"><span class="mono">feature-kanban-review-gate.md</span><span class="mono muted">v2</span></div>
+        <div class="doc-item"><span class="mono">feature-ui-studio.md</span><span class="mono muted">v1</span></div>
+        <div class="doc-item"><span class="mono">feature-remote-mcp.md</span><span class="mono muted">v1</span></div>
+      </div>
+    </aside>
+
+    <!-- Main Editor + Live Markdown Preview -->
+    <section class="ctx-main">
+      <div class="ctx-toolbar">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span class="mono" style="font-size:15px; font-weight:600;">SECURITY.md</span>
+          <span class="badge badge-solid">CORE</span>
+          <span class="badge">version 3</span>
+          <span class="muted" style="font-size:12px;">Diperbarui 5 menit lalu</span>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-outline btn-sm" type="button">Copy Sync Cmd</button>
+          <button class="btn btn-accent btn-sm" type="button">Simpan (→ v4)</button>
+        </div>
+      </div>
+
+      <div class="ctx-editor-grid">
+        <div class="editor-pane">
+          <div class="eyebrow">Markdown Source</div>
+          <textarea class="editor-area" readonly># Spesifikasi Keamanan — HarnesBoard v2
+
+## 1. Model Keamanan PAT (Zero Trust)
+- Format token: hb_pat_&lt;64-hex-chars&gt;
+- Disimpan sebagai hash SHA-256 (tokenHash).
+- Plaintext hanya tampil sekali di /settings.
+
+## 2. Skenario Uji Wajib
+- Token salah / dicabut -&gt; 401 Unauthorized
+- Token valid non-member -&gt; 403 Forbidden (TraceLog DENIED)
+- Token valid member -&gt; 200 OK (TraceLog SUCCESS)</textarea>
+        </div>
+
+        <div class="preview-pane">
+          <div class="eyebrow">Rendered Preview</div>
+          <h2 class="h2">Spesifikasi Keamanan — HarnesBoard v2</h2>
+          <p class="secondary" style="margin:0; font-size:13px;">
+            Seluruh komunikasi MCP Client dan CLI Harness melewati <span class="mono">/api/mcp</span> dan REST API menggunakan Bearer PAT tanpa akses langsung ke PostgreSQL.
+          </p>
+          <div class="md-rule">
+            <strong>1. Model Keamanan PAT (Zero Trust)</strong>
+            <ul class="secondary" style="margin:8px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:4px;">
+              <li>Format token <span class="mono">hb_pat_&lt;64-hex&gt;</span>, disimpan sebagai hash SHA-256.</li>
+              <li>Plaintext hanya ditampilkan sekali pada halaman <span class="mono">/settings</span>.</li>
+            </ul>
+          </div>
+          <div class="md-rule" style="border-color:var(--accent-border); background:var(--accent-soft);">
+            <strong style="color:var(--accent-ink);">2. Skenario Uji Wajib</strong>
+            <div class="mono" style="margin-top:8px; display:flex; flex-direction:column; gap:4px;">
+              <div>401 Unauthorized — Token salah / dicabut</div>
+              <div>403 Forbidden — Non-anggota board (TraceLog DENIED)</div>
+              <div>200 OK — Anggota board (TraceLog SUCCESS)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

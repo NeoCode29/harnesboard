@@ -1,0 +1,51 @@
+<!-- name: Trace Log KPI Metric Cards -->
+<!-- category: Data Display -->
+<!-- description: Grid 4 kartu ringkasan metrik evaluasi empiris (Context Adherence Score, Total Revisi, MCP Calls, UI Studio Pins) -->
+<!-- order: 4 -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trace Log KPI Metric Cards — HarnesBoard v2</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    .comp-wrap { padding: 32px; display: flex; flex-direction: column; gap: 24px; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 16px; border-bottom: 1px solid var(--hairline); }
+    .kpi-value { font-size: 32px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; margin: 10px 0 6px; }
+  </style>
+</head>
+<body>
+  <main class="container comp-wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">04 / Telemetry</div>
+        <h2 class="h2">Kartu Metrik Trace Log</h2>
+      </div>
+      <span class="mono muted">4-column grid · hairline</span>
+    </div>
+    <div class="grid-4">
+      <div class="card">
+        <div class="eyebrow">Context Adherence</div>
+        <div class="kpi-value">94.2<span style="color:var(--accent)">%</span></div>
+        <div class="muted" style="font-size:12px;">33 / 35 poin aturan sah</div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Total Revisi</div>
+        <div class="kpi-value">4</div>
+        <div class="muted" style="font-size:12px;">2 review reject · 2 pin UI</div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">MCP Calls</div>
+        <div class="kpi-value">128 <span class="muted" style="font-size:16px">/ 3</span></div>
+        <div class="muted" style="font-size:12px;">Success vs Denied (403)</div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">UI Studio Pins</div>
+        <div class="kpi-value"><span style="color:var(--accent)">1</span> <span class="muted" style="font-size:16px">/ 9</span></div>
+        <div class="muted" style="font-size:12px;">Open vs Resolved</div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
