@@ -13,11 +13,31 @@ export const createBoardSchema = z.object({
     .optional(),
 });
 
-export const updateBoardSchema = z.object({
-  title: z.string().trim().min(2).max(100).optional(),
-  description: z.string().trim().max(500).nullable().optional(),
-  isFavorite: z.boolean().optional(),
-});
+export const updateBoardSchema = z
+  .object({
+    title: z
+      .string()
+      .trim()
+      .min(2, "Nama board minimal 2 karakter")
+      .max(100, "Nama board maksimal 100 karakter")
+      .optional(),
+    description: z
+      .string()
+      .trim()
+      .max(500, "Deskripsi maksimal 500 karakter")
+      .nullable()
+      .optional(),
+    isFavorite: z.boolean().optional(),
+  })
+  .refine(
+    (data) =>
+      data.title !== undefined ||
+      data.description !== undefined ||
+      data.isFavorite !== undefined,
+    {
+      message: "Minimal satu perubahan harus dikirim.",
+    }
+  );
 
 export const inviteMemberSchema = z.object({
   email: z.string().trim().toLowerCase().email("Format email tidak valid"),

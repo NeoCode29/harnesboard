@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { BoardSettingsModal } from "@/components/boards/BoardSettingsModal";
 
 export interface DashboardBoardItem {
   id: string;
@@ -38,6 +39,8 @@ export function BoardGrid({ initialBoards }: BoardGridProps) {
   const [membersBoard, setMembersBoard] = useState<DashboardBoardItem | null>(
     null
   );
+  const [settingsBoard, setSettingsBoard] =
+    useState<DashboardBoardItem | null>(null);
   const [inviteEmail, setInviteEmail] = useState("");
   const [memberError, setMemberError] = useState<string | null>(null);
   const [memberLoading, setMemberLoading] = useState(false);
@@ -96,15 +99,29 @@ export function BoardGrid({ initialBoards }: BoardGridProps) {
 
   async function handleToggleFavorite(board: DashboardBoardItem) {
     if (board.role !== "OWNER") return;
-    const nextFav = !board.isFavorite;
+    const prevFav = board.isFavorite;
+    const nextFav = !prevFav;
     setBoards((prev) =>
       prev.map((b) => (b.id === board.id ? { ...b, isFavorite: nextFav } : b))
     );
-    await fetch(`/api/boards/${board.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ isFavorite: nextFav }),
-    });
+    try {
+      const res = await fetch(`/api/boards/${board.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ isFavorite: nextFav }),
+      });
+      if (!res.ok) {
+        setBoards((prev) =>
+          prev.map((b) =>
+            b.id === board.id ? { ...b, isFavorite: prevFav } : b
+          )
+        );
+      }
+    } catch {
+      setBoards((prev) =>
+        prev.map((b) => (b.id === board.id ? { ...b, isFavorite: prevFav } : b))
+      );
+    }
   }
 
   async function handleInvite(e: React.FormEvent<HTMLFormElement>) {
@@ -246,20 +263,39 @@ export function BoardGrid({ initialBoards }: BoardGridProps) {
                     {board.role}
                   </span>
                   {board.role === "OWNER" && (
-                    <button
-                      type="button"
-                      onClick={() => handleToggleFavorite(board)}
-                      title={board.isFavorite ? "Hapus dari favorit" : "Tandai favorit"}
-                      aria-label={board.isFavorite ? "Hapus dari favorit" : "Tandai favorit"}
-                      aria-pressed={board.isFavorite}
-                      className={`inline-flex h-8 w-8 items-center justify-center rounded-md text-base transition-colors hover:bg-[var(--bg-subtle)] ${
-                        board.isFavorite
-                          ? "text-[var(--accent)]"
-                          : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
-                      }`}
-                    >
-                      {board.isFavorite ? "★" : "☆"}
-                    </button>
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => setSettingsBoard(board)}
+                        title="Edit atau hapus board"
+                        aria-label={`Edit atau hapus board ${board.title}`}
+                        className="inline-flex h-8 items-center justify-center rounded-md px-2 text-xs font-medium text-[var(--ink-muted)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)]"
+                      >
+                        Atur
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleToggleFavorite(board)}
+                        title={
+                          board.isFavorite
+                            ? "Hapus dari favorit"
+                            : "Tandai favorit"
+                        }
+                        aria-label={
+                          board.isFavorite
+                            ? "Hapus dari favorit"
+                            : "Tandai favorit"
+                        }
+                        aria-pressed={board.isFavorite}
+                        className={`inline-flex h-8 w-8 items-center justify-center rounded-md text-base transition-colors hover:bg-[var(--bg-subtle)] ${
+                          board.isFavorite
+                            ? "text-[var(--accent)]"
+                            : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                        }`}
+                      >
+                        {board.isFavorite ? "★" : "☆"}
+                      </button>
+                    </div>
                   )}
                 </div>
 
@@ -495,6 +531,34 @@ export function BoardGrid({ initialBoards }: BoardGridProps) {
             </div>
           </div>
         </div>
+      )}
+
+      {/* Board Settings Modal (Edit & Delete) */}
+      {settingsBoard && (
+        <BoardSettingsModal
+          board={settingsBoard}
+          onClose={() => setSettingsBoard(null)}
+          onUpdated={(updated) => {
+            setBoards((prev) =>
+              prev.map((b) =>
+                b.id === updated.id
+                  ? {
+                      ...b,
+                      title: updated.title,
+                      description: updated.description,
+                    }
+                  : b
+              )
+            );
+            setSettingsBoard(null);
+            router.refresh();
+          }}
+          onDeleted={(boardId) => {
+            setBoards((prev) => prev.filter((b) => b.id !== boardId));
+            setSettingsBoard(null);
+            router.refresh();
+          }}
+        />
       )}
     </div>
   );

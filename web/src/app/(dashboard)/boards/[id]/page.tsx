@@ -55,6 +55,7 @@ export default async function BoardWorkspacePage({ params }: BoardPageProps) {
     <WorkspaceShell
       boardId={board.id}
       boardTitle={board.title}
+      boardDescription={board.description}
       boardRole={board.currentUserRole}
       memberCount={board.members.length}
       contextDocCount={board._count.contextDocs}

@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { BoardSettingsModal } from "@/components/boards/BoardSettingsModal";
 import { LivingContextTab } from "@/components/context/LivingContextTab";
 import { LogoutButton } from "@/components/dashboard/LogoutButton";
 import {
@@ -16,6 +18,7 @@ type WorkspaceTab = "kanban" | "context" | "ui-studio" | "trace-log";
 interface WorkspaceShellProps {
   boardId: string;
   boardTitle: string;
+  boardDescription: string | null;
   boardRole: "OWNER" | "COLLABORATOR";
   memberCount: number;
   contextDocCount: number;
@@ -27,6 +30,7 @@ interface WorkspaceShellProps {
 export function WorkspaceShell({
   boardId,
   boardTitle,
+  boardDescription,
   boardRole,
   memberCount,
   contextDocCount,
@@ -34,16 +38,22 @@ export function WorkspaceShell({
   traceLogCount,
   columns,
 }: WorkspaceShellProps) {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<WorkspaceTab>("kanban");
+  const [liveBoardTitle, setLiveBoardTitle] = useState(boardTitle);
+  const [liveBoardDescription, setLiveBoardDescription] =
+    useState(boardDescription);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [liveContextCount, setLiveContextCount] = useState(contextDocCount);
   const [liveUiPageCount, setLiveUiPageCount] = useState(uiPageCount);
   const [liveTraceLogCount, setLiveTraceLogCount] = useState(traceLogCount);
+  const totalCards = columns.reduce((sum, c) => sum + c.cards.length, 0);
 
   const tabs: Array<{ id: WorkspaceTab; label: string; count?: number }> = [
     {
       id: "kanban",
       label: "Kanban & Review Gate",
-      count: columns.reduce((sum, c) => sum + c.cards.length, 0),
+      count: totalCards,
     },
     { id: "context", label: "Living Context", count: liveContextCount },
     { id: "ui-studio", label: "UI Studio", count: liveUiPageCount },
@@ -68,10 +78,10 @@ export function WorkspaceShell({
             </Link>
             <span className="shrink-0 text-[var(--ink-muted)]">/</span>
             <h1
-              title={boardTitle}
+              title={liveBoardTitle}
               className="min-w-0 truncate text-sm font-semibold tracking-tight"
             >
-              {boardTitle}
+              {liveBoardTitle}
             </h1>
             <span className="hidden shrink-0 rounded border border-[var(--hairline)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[10px] text-[var(--ink-secondary)] lg:inline-flex">
               {boardRole} · {memberCount} member
@@ -90,6 +100,15 @@ export function WorkspaceShell({
             >
               PAT<span className="hidden sm:inline">&nbsp;Settings</span>
             </Link>
+            {boardRole === "OWNER" && (
+              <button
+                type="button"
+                onClick={() => setSettingsOpen(true)}
+                className="inline-flex h-8 items-center whitespace-nowrap rounded-md border border-[var(--hairline)] px-2.5 font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)]"
+              >
+                Pengaturan
+              </button>
+            )}
             <LogoutButton />
           </div>
         </div>
@@ -151,6 +170,32 @@ export function WorkspaceShell({
           <TraceLogTab boardId={boardId} onCountChange={setLiveTraceLogCount} />
         )}
       </main>
+
+      {settingsOpen && (
+        <BoardSettingsModal
+          board={{
+            id: boardId,
+            title: liveBoardTitle,
+            description: liveBoardDescription,
+            totalCards,
+            contextDocCount: liveContextCount,
+            uiPageCount: liveUiPageCount,
+            traceLogCount: liveTraceLogCount,
+          }}
+          onClose={() => setSettingsOpen(false)}
+          onUpdated={(updated) => {
+            setLiveBoardTitle(updated.title);
+            setLiveBoardDescription(updated.description);
+            setSettingsOpen(false);
+            router.refresh();
+          }}
+          onDeleted={() => {
+            setSettingsOpen(false);
+            router.push("/");
+            router.refresh();
+          }}
+        />
+      )}
     </div>
   );
 }
